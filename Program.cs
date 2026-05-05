@@ -9,11 +9,11 @@ class Program
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("=== ALUGUER DE AUTOMÓVEIS ===");
-            Console.WriteLine("1 - Inserir novo veículo");
-            Console.WriteLine("2 - Listar veículos");
-            Console.WriteLine("3 - Atualizar quilometragem (simular aluguer)");
-            Console.WriteLine("0 - Sair");
+            Console.WriteLine("-- ALUGUER DE AUTOMÓVEIS --");
+            Console.WriteLine("1. Inserir novo veículo");
+            Console.WriteLine("2. Listar veículos");
+            Console.WriteLine("3. Atualizar quilometragem (simular aluguer)");
+            Console.WriteLine("0. Sair");
             Console.Write("Opção: ");
             string op = Console.ReadLine();
 
@@ -45,7 +45,7 @@ class Program
     static void InserirVeiculo(List<Veiculo> veiculos)
     {
         Console.Clear();
-        Console.WriteLine("=== INSERIR VEÍCULO ===");
+        Console.WriteLine("-- INSERIR VEÍCULO --");
 
         try
         {
@@ -55,7 +55,6 @@ class Program
             int ano = LerInt("Ano de Fabricação: ", min: 1886);
             double kms = LerDouble("Quilometragem inicial: ", min: 0);
 
-            // opcional: evitar matrícula duplicada
             if (veiculos.Exists(v => v.Matricula.Equals(matricula, StringComparison.OrdinalIgnoreCase)))
             {
                 Console.WriteLine("Já existe um veículo com essa matrícula. Enter para voltar...");
@@ -80,7 +79,7 @@ class Program
     static void ListarVeiculos(List<Veiculo> veiculos)
     {
         Console.Clear();
-        Console.WriteLine("=== LISTA DE VEÍCULOS ===\n");
+        Console.WriteLine("-- LISTA DE VEÍCULOS --\n");
 
         if (veiculos.Count == 0)
         {
@@ -103,7 +102,7 @@ class Program
     static void AtualizarKms(List<Veiculo> veiculos)
     {
         Console.Clear();
-        Console.WriteLine("=== ATUALIZAR QUILOMETRAGEM ===");
+        Console.WriteLine("-- ATUALIZAR QUILOMETRAGEM --");
 
         if (veiculos.Count == 0)
         {
